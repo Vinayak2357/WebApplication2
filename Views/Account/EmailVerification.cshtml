@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Verify Your Email";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+}
+
+<div class="account-container">
+    <div class="account-box text-center">
+        <h2 class="mb-3">Verify Your Email</h2>
+
+        @if (ViewBag.Message != null)
+        {
+            <p class="text-success">@ViewBag.Message</p>
+        }
+
+        @if (ViewBag.Link != null)
+        {
+            <div class="alert alert-info mt-3">
+                <strong>Verification Link (for testing):</strong>
+                <br />
+                <a href="@ViewBag.Link">@ViewBag.Link</a>
+            </div>
+        }
+
+        <div class="mt-4">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary w-100">
+                Go to Login
+            </a>
+        </div>
+    </div>
+</div>

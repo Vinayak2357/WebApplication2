@@ -1,0 +1,47 @@
+﻿@model WebApplication2.Models.DepartmentEFMaster
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<h1 class="mb-4 text-primary">Department Details</h1>
+
+@if (Model != null)
+{
+    <div class="card shadow-sm p-4">
+        <h4 class="text-secondary">Department Information</h4>
+        <hr />
+        <dl class="row mt-3">
+            <dt class="col-sm-3 fw-bold">
+                @Html.DisplayNameFor(model => model.DepartmentId)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.DepartmentId)
+            </dd>
+
+            <dt class="col-sm-3 fw-bold">
+                @Html.DisplayNameFor(model => model.DepartmentName)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.DepartmentName)
+            </dd>
+        </dl>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.DepartmentId" class="btn btn-warning me-2">
+            <i class="bi bi-pencil-square"></i> Edit
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-4">
+        <h4>⚠️ Record Not Found</h4>
+        <p>The requested department could not be found.</p>
+        <a asp-action="Index" class="btn btn-primary">Back to Department List</a>
+    </div>
+}

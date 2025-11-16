@@ -1,0 +1,59 @@
+﻿@model IEnumerable<WebApplication2.Models.EmployeeEFMaster>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<h1 class="mb-3">Employee List</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.EmpFirstName)</th>
+            <th>@Html.DisplayNameFor(model => model.EmpMiddleName)</th>
+            <th>@Html.DisplayNameFor(model => model.EmpLastName)</th>
+            <th>@Html.DisplayNameFor(model => model.EmailId)</th>
+            <th>@Html.DisplayNameFor(model => model.PhoneNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.EmployeeAddress)</th>
+            <th>@Html.DisplayNameFor(model => model.Salary)</th>
+            <th>@Html.DisplayNameFor(model => model.EmpStatus)</th>
+
+            <!-- 🔹 Fixed header names manually -->
+            <th>Department</th>
+            <th>Designation</th>
+
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EmpFirstName</td>
+                <td>@item.EmpMiddleName</td>
+                <td>@item.EmpLastName</td>
+                <td>@item.EmailId</td>
+                <td>@item.PhoneNumber</td>
+                <td>@item.EmployeeAddress</td>
+                <td>@item.Salary</td>
+                <td>
+                    @(item.EmpStatus ? "Active" : "Inactive")
+                </td>
+
+                <!-- 🔹 Null-safe navigation property access -->
+                <td>@(item.DepartmentEFMaster?.DepartmentName ?? "—")</td>
+                <td>@(item.DesignationEFMaster?.DesignationName ?? "—")</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.EmpId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.EmpId" class="btn btn-sm btn-info text-white">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.EmpId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
