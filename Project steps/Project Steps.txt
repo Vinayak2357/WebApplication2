@@ -1,0 +1,105 @@
+1) Add Nuget packeges in dependencies to access in-built libraries and frameworks to interact with databases
+MEFC
+MEFC Sql Server
+MEFC Tools
+MVS Web Code Generation Design
+
+2) Add Model Classes
+Department Master, Designation Master and Employee Master
+
+3) Setup appsetting.jason and set server name and  database name
+
+    "ConnectionStrings": {
+      "ProjectConnectionString": "Server=DESKTOP-7U8JMFA\\SQLEXPRESS;Database=WebApplication2;Trusted_Connection=True;TrustServerCertificate=True;"
+    }
+  },
+  "AllowedHosts": "*"
+}
+
+4) Add New DBContext folder in Project folder in solution explorer and create a class inside it
+
+5) Changes in Program.cs
+
+// Register the DbContext with SQL Server using the connection string from appsettings.json
+builder.Services.AddDbContext<ApplicationDBContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ProjectConnectionString")));
+
+5) Run the Migrations
+
+go to tools, Nuget Package manager, package manager console
+
+Commands for Migration: PM> Add-Migration "Create DB and Tables"
+                        PM> Update-Database
+
+6) Create and add controllers (Empty controller and named it Department Controller)
+
+
+************
+
+Microsoft .NET core Identity Operations
+
+1) Install Nuget Packages in dependencies 
+AspNetCore.Identity.UI (9.0.9)
+
+2) Add Model in Model Folder named ApplicationUser
+and change Dbcontext class to IdentityDbContext<ApplicationUser>
+
+To remove error ad MEFC Identity package
+
+3) Create Viewmodel folder and add the following classes
+LoginViewModel
+RegisterViewModel
+ChangePasswordViewModel
+VerifyEmailViewModel
+
+add data annotations namespace at the top
+
+4) Add css file in wwwwroot and name it Account.css
+Now we have to add cshtml files to create view for Login page
+
+5) Right click on register in Account controller and add Razor View, the select empty. It will create a cshtml file inside
+Views>Account>Register.cshtml
+
+6) In the View>Shared create _AccountLayout.cshtml and transfer scripts and links from bootstrap folder and js folder from wwwroot
+in head and body tags and dont change last line that is 
+ @await RenderSectionAsync("Scripts", required: false) (if it's not present then add it)
+
+7) Write code inside Register.cshtml and add Layout path
+Layout = "~/Views/Shared/_AccountLayout.cshtml";
+and write code
+
+Write code inside Login.cshtml and add Layout path
+Layout = "~/Views/Shared/_AccountLayout.cshtml";
+and write code
+
+for every HttpPost method in account controller add [ValidAntiforgerytoken]
+
+8) In program.cs change  pattern: "{controller=Account}/{action=Login}/{id?}")
+
+so that Login page will be visible at the start with account creation.
+
+Homework - Foret Password and Verify Email and Change Password section 
+
+
+********ADO.NET Implementation
+
+1) Deleted Migrations and created two folders - IRepository and Repository
+(DBCOntext folder is not need in ADO.NET. It is used in EF.
+
+2) Specified methods in IRepository interface and then inherited them in Repository folder
+
+------Homework 02/11/25 Important
+Merge All three projects into one
+CLient Side
+Javascript, Jquery, Events, AJAX Call - Insert, Update, Delete (Synchronous, Asynchronous)
+Sweet Alert, Selectors, Document.ready
+
+
+Main/Master Repository - No one has access to this repositoy (25.2 will be merged into Main repositoy and then that build will be sent to production and clients)
+Branches
+QA, RTI and RC environment
+25.1; 25.2; 26.1; 26.2 and so one 
+
+
+
+https://github.com/NitinKale/EmployeeManagementSystem.git
